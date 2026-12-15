@@ -1,0 +1,8 @@
+node_modules/
+*.log
+session.json
+xfer/box/
+xfer/bin/
+.env
+.env.*
+*.tgz
