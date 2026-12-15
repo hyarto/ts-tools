@@ -73,7 +73,7 @@ warn() { printf '  \033[33m! %s\033[0m\n' "$*" >&2; }
 die()  { printf '\033[31m✗ %s\033[0m\n' "$*" >&2; exit 1; }
 export PATH="$PATH:/usr/sbin:/sbin:/usr/local/sbin"
 SUDO=""; [ "$(id -u)" -ne 0 ] && SUDO="sudo"
-SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd || echo .)"
+_SRC="${BASH_SOURCE[0]:-}"; SELF_DIR="$(cd "$(dirname "${_SRC:-.}")" 2>/dev/null && pwd || echo .)"
 TS_SOCK=/run/tailscale/tailscaled.sock
 TS="tailscale --socket=$TS_SOCK"
 mkdir -p "$TS_TOOLS_HOME/bin"; chmod 700 "$TS_TOOLS_HOME"
